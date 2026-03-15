@@ -2,18 +2,11 @@ package database
 
 import (
 	"database/sql"
-	"errors"
-	"os"
 
 	_ "github.com/go-sql-driver/mysql"
 )
 
-func Connect() (*sql.DB, error) {
-	dbURL, ok := os.LookupEnv("DATABASE_URL")
-	if !ok {
-		return nil, errors.New("Failed to source database name")
-	}
-
+func Connect(dbURL string) (*sql.DB, error) {
 	db, err := sql.Open("mysql", dbURL)
 	if err != nil {
 		return nil, err
@@ -24,6 +17,5 @@ func Connect() (*sql.DB, error) {
 		return nil, err
 	}
 
-	
 	return db, nil
 }
