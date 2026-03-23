@@ -21,7 +21,7 @@ func New(botToken string, db *sql.DB, channelIDs config.ChannelIDs) (*Bot) {
 }
 
 func (b *Bot) Start() error {
-	b.Session.AddHandler(MessageHandler)
+	b.Session.AddHandler(MessageHandler(b))
 	
 	err := b.Session.Open()
 	if err != nil {
